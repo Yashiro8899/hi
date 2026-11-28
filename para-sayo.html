@@ -1,29 +1,52 @@
+
 <!DOCTYPE html>
 <html lang="tl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Para sa’yo</title>
+    <title>Para sa’yo 💗</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
-            padding: 0;
+            padding: 25px 15px;
             min-height: 100vh;
             font-family: 'Georgia', serif;
-            background: linear-gradient(135deg, #0a1a2a, #0f3057, #1b4965);
+
+            /* SOFT ROMANTIC PINK GRADIENT */
+            background: linear-gradient(
+                135deg,
+                #FFD1DC,
+                #FF69B4,
+                #DB7093
+            );
+
             display: flex;
             justify-content: center;
             align-items: center;
-            color: #f5f5f5;
+            color: #fff;
         }
 
         .card {
+            width: 100%;
             max-width: 720px;
-            background: rgba(255, 255, 255, 0.08);
+
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+
             padding: 40px;
-            border-radius: 16px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 20px;
+
+            box-shadow:
+                0 20px 40px rgba(219, 112, 147, 0.3),
+                0 0 30px rgba(255, 255, 255, 0.15);
+
             animation: fadeIn 2s ease;
             position: relative;
             cursor: pointer;
@@ -34,6 +57,8 @@
             font-weight: normal;
             letter-spacing: 2px;
             margin-bottom: 30px;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(199, 21, 133, 0.2);
         }
 
         p {
@@ -41,28 +66,32 @@
             font-size: 17px;
             margin-bottom: 18px;
             white-space: pre-line;
+            color: #fff;
         }
 
         .signature {
             text-align: right;
             margin-top: 30px;
             font-style: italic;
-            opacity: 0.9;
+            opacity: 0.95;
         }
 
         .heart {
             text-align: center;
-            font-size: 26px;
+            font-size: 30px;
             margin-top: 15px;
-            color: #5dade2; /* ASUL */
+            color: #FF69B4;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
             animation: pulse 1.5s infinite;
         }
 
         .tap {
             text-align: center;
             font-size: 13px;
-            opacity: 0.7;
+            opacity: 0.85;
             margin-bottom: 10px;
+            color: #fff;
+            letter-spacing: 1px;
         }
 
         @keyframes fadeIn {
@@ -70,6 +99,7 @@
                 opacity: 0;
                 transform: translateY(20px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -77,21 +107,50 @@
         }
 
         @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-            100% { transform: scale(1); }
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
         }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 600px) {
+            .card {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            p {
+                font-size: 15px;
+                line-height: 1.8;
+            }
+        }
+
     </style>
 </head>
+
 <body>
 
-    <!-- Background Music -->
+    <!-- BACKGROUND MUSIC -->
     <audio id="bgm" loop preload="auto">
         <source src="be-with-you-ridleys.mp3" type="audio/mpeg">
     </audio>
 
     <div class="card" onclick="playMusic()">
-        <div class="tap" id="tapText">Tap anywhere to play the song 🎧</div>
+
+        <div class="tap" id="tapText">
+            Tap anywhere to play the song 🎧
+        </div>
 
         <h1>Hi Sebo…</h1>
 
@@ -141,30 +200,36 @@ masaya akong ikaw ang dahilan
 ng mga lihim na tibok ng puso ko.
         </p>
 
-        <div class="heart">💙</div>
+        <div class="heart">💗</div>
 
         <div class="signature">
             — mula sa akin
         </div>
+
     </div>
 
     <script>
+
         let hasPlayed = false;
 
         function playMusic() {
+
             if (hasPlayed) return;
 
             const music = document.getElementById("bgm");
             const tapText = document.getElementById("tapText");
 
             music.muted = false;
-            music.play().catch(() => {
-                console.log("Autoplay blocked, tap again.");
+
+            music.play().then(() => {
+                tapText.style.display = "none";
+                hasPlayed = true;
+            }).catch(() => {
+                console.log("Music playback failed. Tap again.");
             });
 
-            tapText.style.display = "none";
-            hasPlayed = true;
         }
+
     </script>
 
 </body>
